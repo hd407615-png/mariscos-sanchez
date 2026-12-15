@@ -115,6 +115,16 @@ section{padding:110px 0}
 .caja .num{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--mar);margin-top:6px;font-weight:700}
 .accion{margin-top:auto;display:inline-block;margin-top:22px;padding:12px 24px;background:var(--mar);color:var(--crema);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;transition:background .25s}
 .accion:hover{background:var(--coral)}
+.sucursales{margin-top:46px;text-align:center}
+.sucursales h3{font-family:var(--serif);font-size:2rem;font-weight:600;margin-bottom:20px}
+.lista-suc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lista-suc a{background:var(--mar);color:var(--crema);padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .25s,background .25s}
+.lista-suc a:hover{transform:translateY(-4px);background:var(--mar3)}
+.lista-suc .pin{font-size:1.5rem}
+.lista-suc b{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+.lista-suc span{font-size:.85rem;opacity:.7}
+.lista-suc em{font-style:normal;color:var(--oro);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+@media (max-width:760px){.lista-suc{grid-template-columns:1fr}}
 .extras{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
 .extras > *{background:var(--crema);padding:16px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:190px;flex:1;font-size:.95rem;transition:transform .25s}
 .extras a:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
@@ -240,6 +250,14 @@ footer .copy{margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,
       <div class="caja revelar"><div class="icono">📞</div><h4>Teléfono</h4><p>Llámanos para pedir o reservar<br><b class="num">449 974 70 83</b></p><a class="accion" href="tel:+524499747083">Llamar ahora</a></div>
       <div class="caja revelar"><div class="icono">💬</div><h4>WhatsApp</h4><p>Pedidos por WhatsApp<br><b class="num">449 222 62 65</b></p><a class="accion" href="https://wa.me/524492226265" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
     </div>
+    <div class="sucursales revelar">
+      <h3>Nuestras sucursales</h3>
+      <div class="lista-suc">
+        <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Salida+a+San+Luis+706+Bajio+de+las+Palmas+Aguascalientes" target="_blank" rel="noopener"><span class="pin">📍</span><b>Salida a San Luis</b><span>#706, Bajío de las Palmas</span><em>Ver en el mapa →</em></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mariscos+Sanchez+Avenida+Independencia+Aguascalientes" target="_blank" rel="noopener"><span class="pin">📍</span><b>Avenida Independencia</b><span>Sucursal</span><em>Ver en el mapa →</em></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Mariscos+Sanchez+Segundo+Anillo+Aguascalientes" target="_blank" rel="noopener"><span class="pin">📍</span><b>Segundo Anillo</b><span>Sucursal</span><em>Ver en el mapa →</em></a>
+      </div>
+    </div>
     <div class="extras revelar">
       <div>🛵 <b>Servicio a domicilio</b><span>Costo por kilómetro</span></div>
       <div>💳 <b>Aceptamos tarjeta</b><span>Visa y MasterCard</span></div>
@@ -256,7 +274,8 @@ footer .copy{margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,
     <div class="sello">Desde 1979</div>
     <div class="redes">
       <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Salida+a+San+Luis+706+Bajio+de+las+Palmas+Aguascalientes" target="_blank" rel="noopener">Carr. Salida a San Luis #706, Bajío de las Palmas</a><br>
-      <a href="tel:+524499747083">Tel. 449 974 70 83</a> · <a href="https://wa.me/524492226265" target="_blank" rel="noopener">WhatsApp 449 222 62 65</a> · <a href="https://www.facebook.com/search/top?q=Mariscos%20S%C3%A1nchez" target="_blank" rel="noopener">Facebook</a>
+      Sucursales: Salida a San Luis · Av. Independencia · Segundo Anillo<br>
+      <a href="tel:+524499747083">Tel. 449 974 70 83</a> ·<a href="https://wa.me/524492226265" target="_blank" rel="noopener">WhatsApp 449 222 62 65</a> · <a href="https://www.facebook.com/search/top?q=Mariscos%20S%C3%A1nchez" target="_blank" rel="noopener">Facebook</a>
     </div>
     <div class="copy">© <span id="anio"></span> Mariscos Sánchez · Todos los derechos reservados</div>
   </div>
