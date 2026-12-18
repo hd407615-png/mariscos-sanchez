@@ -1,291 +1,41 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mariscos Sánchez · Desde 1979</title>
-<meta name="description" content="Mariscos Sánchez, desde 1979. Aguachiles, cocteles, camarones, filetes, ceviche y más.">
+<meta name="description" content="Mariscos Sánchez, desde 1979 en Aguascalientes. Aguachiles, cocteles, camarones, filetes, ceviche y más. Pedidos por WhatsApp 449 222 62 65.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --mar:#0d1b2a; --mar2:#13263a; --mar3:#1b3550;
-  --crema:#f6efe4; --crema2:#ece2d2; --tinta:#1d2733;
-  --coral:#c8553d; --oro:#c9a66b; --gris:#6b7682;
-  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Segoe UI",system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--tinta);background:var(--crema);line-height:1.6;font-weight:400}
-a{color:inherit;text-decoration:none}
-.envoltura{width:min(1180px,92%);margin:0 auto}
-
-/* Barra */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:22px 0}
-header.solida{background:rgba(13,27,42,.96);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 0}
-.barra{display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--crema);letter-spacing:.06em}
-.logo span{color:var(--oro)}
-nav{display:flex;gap:30px}
-nav a{color:var(--crema);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85;position:relative;padding:4px 0}
-nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--oro);transition:width .3s}
-nav a:hover{opacity:1}nav a:hover::after{width:100%}
-.hamburguesa{display:none;background:none;border:0;color:var(--crema);font-size:1.6rem;cursor:pointer}
-
-/* Portada */
-.portada{min-height:100vh;min-height:100svh;background:
-  radial-gradient(ellipse at 70% 20%,rgba(201,166,107,.18),transparent 55%),
-  radial-gradient(ellipse at 10% 90%,rgba(200,85,61,.20),transparent 50%),
-  linear-gradient(160deg,var(--mar) 0%,var(--mar2) 55%,var(--mar3) 100%);
-  color:var(--crema);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
-.portada .ola{position:absolute;bottom:-2px;left:0;width:100%;height:120px}
-.camaron{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:min(560px,60vw);opacity:.07}
-.portada-texto{position:relative;z-index:2;padding:120px 20px 140px}
-.sello{display:inline-flex;align-items:center;gap:14px;font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;color:var(--oro)}
-.sello::before,.sello::after{content:"";width:46px;height:1px;background:var(--oro)}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(3.2rem,9vw,7.2rem);line-height:.95;margin:26px 0 18px;letter-spacing:.02em}
-h1 em{font-style:italic;color:var(--oro);font-weight:500}
-.lema{font-size:clamp(1rem,2vw,1.2rem);font-weight:300;opacity:.85;max-width:560px;margin:0 auto 40px}
-.botones{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.boton{padding:15px 34px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--oro);transition:all .3s;font-weight:500}
-.boton.lleno{background:var(--oro);color:var(--mar)}
-.boton.lleno:hover{background:transparent;color:var(--oro)}
-.boton.vacio{color:var(--crema)}
-.boton.vacio:hover{background:var(--oro);color:var(--mar)}
-
-/* Secciones */
-section{padding:110px 0}
-.titulo{text-align:center;margin-bottom:60px}
-.titulo small{display:block;font-size:.76rem;letter-spacing:.4em;text-transform:uppercase;color:var(--coral);margin-bottom:12px}
-.titulo h2{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:600;line-height:1.05}
-.titulo .raya{width:60px;height:2px;background:var(--coral);margin:22px auto 0}
-
-/* Historia */
-.historia .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.marco{aspect-ratio:4/5;background:linear-gradient(160deg,var(--mar2),var(--mar3));position:relative;display:grid;place-items:center;color:var(--crema);text-align:center;box-shadow:24px 24px 0 var(--crema2)}
-.marco::before{content:"";position:absolute;inset:18px;border:1px solid rgba(201,166,107,.5)}
-.marco .anio{font-family:var(--serif);font-size:clamp(4rem,9vw,7rem);font-weight:600;color:var(--oro);line-height:1}
-.marco p{letter-spacing:.35em;text-transform:uppercase;font-size:.78rem;margin-top:10px;opacity:.85}
-.historia h3{font-family:var(--serif);font-size:2.4rem;line-height:1.1;margin-bottom:22px;font-weight:600}
-.historia p{color:#45505c;margin-bottom:18px;font-weight:300;font-size:1.06rem}
-.datos{display:flex;gap:40px;margin-top:34px;padding-top:30px;border-top:1px solid var(--crema2)}
-.datos b{display:block;font-family:var(--serif);font-size:2.4rem;color:var(--coral);line-height:1}
-.datos span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
-
-/* Especialidades */
-.especialidades{background:var(--mar);color:var(--crema)}
-.especialidades .titulo h2{color:var(--crema)}
-.tarjetas{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.tarjeta{border:1px solid rgba(201,166,107,.28);padding:40px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;transition:transform .35s,border-color .35s,background .35s}
-.tarjeta:hover{transform:translateY(-8px);border-color:var(--oro);background:rgba(201,166,107,.06)}
-.tarjeta .icono{font-size:2.4rem;margin-bottom:18px}
-.tarjeta h4{font-family:var(--serif);font-size:1.6rem;font-weight:600;margin-bottom:10px}
-.tarjeta p{font-size:.92rem;opacity:.72;font-weight:300;min-height:64px}
-.tarjeta .precio{display:inline-block;margin-top:auto;padding-top:18px;color:var(--oro);font-family:var(--serif);font-size:1.5rem;font-weight:600}
-
-/* Menú */
-.pestanas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:54px}
-.pestana{background:none;border:1px solid #d6c9b5;padding:10px 20px;font-family:var(--sans);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta);cursor:pointer;transition:all .25s}
-.pestana:hover{border-color:var(--coral);color:var(--coral)}
-.pestana.activa{background:var(--mar);border-color:var(--mar);color:var(--crema)}
-.carta{columns:2;column-gap:70px}
-.grupo{break-inside:avoid;margin-bottom:54px;animation:aparecer .5s ease both}
-@keyframes aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.grupo h3{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--mar);display:flex;align-items:baseline;gap:14px}
-.grupo h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--coral),transparent)}
-.grupo .nota{font-size:.85rem;font-style:italic;color:var(--gris);margin:4px 0 18px;font-weight:300}
-.plato{display:flex;align-items:baseline;gap:10px;padding:10px 0}
-.plato .nombre{font-weight:500;font-size:1.02rem}
-.plato .puntos{flex:1;border-bottom:1px dotted #bfb19c;transform:translateY(-4px);min-width:20px}
-.plato .precio{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--coral);white-space:nowrap}
-.plato .desc{display:block;font-size:.86rem;color:var(--gris);font-weight:300;margin-top:2px}
-.plato > div{max-width:70%}
-.aviso-carta{text-align:center;font-size:.85rem;color:var(--gris);font-style:italic;margin-top:20px}
-
-/* Visítanos */
-.visita{background:var(--crema2)}
-.visita .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.caja{background:var(--crema);padding:44px 34px;text-align:center;border-top:3px solid var(--coral)}
-.caja .icono{font-size:2rem;margin-bottom:14px}
-.caja h4{font-family:var(--serif);font-size:1.7rem;margin-bottom:12px;font-weight:600}
-.caja p{color:#45505c;font-weight:300}
-.caja{display:flex;flex-direction:column;align-items:center}
-.caja p{flex:1}
-.caja .num{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--mar);margin-top:6px;font-weight:700}
-.accion{margin-top:auto;display:inline-block;margin-top:22px;padding:12px 24px;background:var(--mar);color:var(--crema);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;transition:background .25s}
-.accion:hover{background:var(--coral)}
-.sucursales{margin-top:46px;text-align:center}
-.sucursales h3{font-family:var(--serif);font-size:2rem;font-weight:600;margin-bottom:20px}
-.lista-suc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.lista-suc a{background:var(--mar);color:var(--crema);padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .25s,background .25s}
-.lista-suc a:hover{transform:translateY(-4px);background:var(--mar3)}
-.lista-suc .pin{font-size:1.5rem}
-.lista-suc b{font-family:var(--serif);font-size:1.5rem;font-weight:600}
-.lista-suc span{font-size:.85rem;opacity:.7}
-.lista-suc em{font-style:normal;color:var(--oro);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
-@media (max-width:760px){.lista-suc{grid-template-columns:1fr}}
-.extras{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
-.extras > *{background:var(--crema);padding:16px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:190px;flex:1;font-size:.95rem;transition:transform .25s}
-.extras a:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
-.extras b{font-weight:600;margin-top:4px}
-.extras span{font-size:.82rem;color:var(--gris);word-break:break-word}
-.flotante{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .25s}
-.flotante:hover{transform:scale(1.08)}
-.flotante svg{width:30px;height:30px}
-footer .redes{margin-top:18px;font-size:.9rem;opacity:.8;line-height:1.9}
-footer .redes a:hover{color:var(--oro)}
-
-/* Pie */
-footer{background:var(--mar);color:var(--crema);padding:70px 0 34px;text-align:center}
-footer .logo{font-size:2.2rem}
-footer .sello{margin-top:10px;font-size:.7rem}
-footer .copy{margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);font-size:.8rem;opacity:.55}
-
-/* Animación al bajar */
-.revelar{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
-.revelar.visible{opacity:1;transform:none}
-
-/* Celular */
-@media (max-width:900px){
-  .tarjetas{grid-template-columns:repeat(2,1fr)}
-  .historia .rejilla{grid-template-columns:1fr;gap:50px}
-  .marco{max-width:420px;margin:0 auto;width:100%}
-  .carta{columns:1}
-  .visita .rejilla{grid-template-columns:1fr}
-}
-@media (max-width:760px){
-  nav{position:fixed;top:0;right:0;height:100vh;width:72%;background:var(--mar);flex-direction:column;justify-content:center;align-items:center;gap:34px;transform:translateX(100%);transition:transform .35s}
-  nav.abierto{transform:none;box-shadow:-10px 0 40px rgba(0,0,0,.4)}
-  nav a{font-size:1rem}
-  .hamburguesa{display:block;position:relative;z-index:60}
-  section{padding:80px 0}
-  .tarjetas{grid-template-columns:1fr}
-  .pestanas{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px;margin-left:-4%;margin-right:-4%;padding-left:4%;padding-right:4%}
-  .pestana{flex:none}
-  .plato > div{max-width:62%}
-  .datos{gap:24px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.revelar{opacity:1;transform:none}}
-</style>
-</head>
-<body>
-
-<header id="barra">
-  <div class="envoltura barra">
-    <a href="#inicio" class="logo">Mariscos <span>Sánchez</span></a>
-    <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú">☰</button>
-    <nav id="nav">
-      <a href="#historia">Historia</a>
-      <a href="#especialidades">Especialidades</a>
-      <a href="#menu">Menú</a>
-      <a href="#visitanos">Visítanos</a>
-    </nav>
-  </div>
-</header>
-
-<section class="portada" id="inicio">
-  <svg class="camaron" viewBox="0 0 200 200" fill="none" stroke="#f6efe4" stroke-width="3" stroke-linecap="round">
-    <path d="M150 60c-30-30-90-20-105 25-12 36 10 70 45 75 25 4 42-10 40-28-2-15-18-22-30-15"/>
-    <path d="M150 60c10 10 14 24 10 36M138 52c8-14 24-26 44-30M146 56c14-6 32-6 46 2"/>
-    <path d="M60 80c10 6 14 18 10 28M78 70c10 8 12 20 6 30M98 66c8 10 8 22 0 32M118 68c6 10 4 22-4 30"/>
-    <path d="M70 150l-12 22M84 154l-6 24M100 152l2 24"/>
-    <circle cx="140" cy="66" r="3" fill="#f6efe4"/>
-  </svg>
-  <div class="portada-texto">
-    <div class="sello">Desde 1979</div>
-    <h1>Mariscos<br><em>Sánchez</em></h1>
-    <p class="lema">Sabor del mar, receta de familia. Aguachiles, cocteles y camarones preparados como siempre.</p>
-    <div class="botones">
-      <a href="#menu" class="boton lleno">Ver el menú</a>
-      <a href="https://wa.me/524492226265" target="_blank" rel="noopener" class="boton vacio solo-internet">Pedir por WhatsApp</a>
-    </div>
-  </div>
-  <svg class="ola" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#f6efe4" d="M0 64c120 28 240 42 360 34s240-38 360-38 240 30 360 38 240-6 360-22v44H0z"/></svg>
-</section>
-
-<section class="historia" id="historia">
-  <div class="envoltura rejilla">
-    <div class="marco revelar"><div><div class="anio">1979</div><p>Tradición familiar</p></div></div>
-    <div class="revelar">
-      <div class="titulo" style="text-align:left;margin-bottom:26px"><small>Nuestra historia</small></div>
-      <h3>Más de cuatro décadas llevando el mar a tu mesa</h3>
-      <p>Desde 1979, en Mariscos Sánchez cocinamos con la misma idea: mariscos frescos, recetas de la casa y porciones para compartir en familia.</p>
-      <p>Del clásico coctel al aguachile Sánchez, cada platillo se prepara al momento, con el sazón que nos ha acompañado por generaciones.</p>
-      <div class="datos">
-        <div><b id="anios">45+</b><span>Años</span></div>
-        <div><b>100+</b><span>Platillos</span></div>
-        <div><b>1</b><span>Familia</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="especialidades" id="especialidades">
-  <div class="envoltura">
-    <div class="titulo revelar"><small>Lo más pedido</small><h2>Especialidades de la casa</h2><div class="raya"></div></div>
-    <div class="tarjetas">
-      <div class="tarjeta revelar"><div class="icono">🦐</div><h4>Aguachile Sánchez</h4><p>Nuestro aguachile de la casa, fresco y con el picor justo.</p><span class="precio">$180</span></div>
-      <div class="tarjeta revelar"><div class="icono">🍍</div><h4>Piña Hawai</h4><p>Media piña rellena de camarón y pulpo en salsa y queso.</p><span class="precio">$230</span></div>
-      <div class="tarjeta revelar"><div class="icono">🥑</div><h4>Molcajete Sánchez</h4><p>Guacamole, totopos y camarones servidos en molcajete.</p><span class="precio">$200</span></div>
-      <div class="tarjeta revelar"><div class="icono">☀️</div><h4>Camarones al Sol</h4><p>Salteados con verduras y chile morrón, con queso gratinado.</p><span class="precio">$200</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="menu">
-  <div class="envoltura">
-    <div class="titulo revelar"><small>Nuestra carta</small><h2>El menú</h2><div class="raya"></div></div>
-    <div class="pestanas" id="pestanas"></div>
-    <div class="carta" id="carta"></div>
-    <p class="aviso-carta">Ingrediente extra $20 en cualquiera de los platillos · Camarones, filetes y pulpos incluyen ensalada y arroz · Bebidas con alcohol solo para mayores de edad.</p>
-  </div>
-</section>
-
-<section class="visita" id="visitanos">
-  <div class="envoltura">
-    <div class="titulo revelar"><small>Te esperamos</small><h2>Visítanos</h2><div class="raya"></div></div>
-    <div class="rejilla">
-      <div class="caja revelar"><div class="icono">📍</div><h4>Ubicación</h4><p>Carr. Salida a San Luis #706<br>Bajío de las Palmas</p><a class="accion" href="https://www.google.com/maps/search/?api=1&query=Carretera+Salida+a+San+Luis+706+Bajio+de+las+Palmas+Aguascalientes" target="_blank" rel="noopener">Abrir en el mapa</a></div>
-      <div class="caja revelar"><div class="icono">📞</div><h4>Teléfono</h4><p>Llámanos para pedir o reservar<br><b class="num">449 974 70 83</b></p><a class="accion" href="tel:+524499747083">Llamar ahora</a></div>
-      <div class="caja revelar"><div class="icono">💬</div><h4>WhatsApp</h4><p>Pedidos por WhatsApp<br><b class="num">449 222 62 65</b></p><a class="accion" href="https://wa.me/524492226265" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
-    </div>
-    <div class="sucursales revelar">
-      <h3>Nuestras sucursales</h3>
-      <div class="lista-suc">
-        <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Salida+a+San+Luis+706+Bajio+de+las+Palmas+Aguascalientes" target="_blank" rel="noopener"><span class="pin">📍</span><b>Salida a San Luis</b><span>#706, Bajío de las Palmas</span><em>Ver en el mapa →</em></a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Mariscos+Sanchez+Avenida+Independencia+Aguascalientes" target="_blank" rel="noopener"><span class="pin">📍</span><b>Avenida Independencia</b><span>Sucursal</span><em>Ver en el mapa →</em></a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Mariscos+Sanchez+Segundo+Anillo+Aguascalientes" target="_blank" rel="noopener"><span class="pin">📍</span><b>Segundo Anillo</b><span>Sucursal</span><em>Ver en el mapa →</em></a>
-      </div>
-    </div>
-    <div class="extras revelar">
-      <div>🛵 <b>Servicio a domicilio</b><span>Costo por kilómetro</span></div>
-      <div>💳 <b>Aceptamos tarjeta</b><span>Visa y MasterCard</span></div>
-      <a href="https://www.facebook.com/search/top?q=Mariscos%20S%C3%A1nchez" target="_blank" rel="noopener">👍 <b>Facebook</b><span>Mariscos Sánchez</span></a>
-      <a href="mailto:mariscossanchez@gmail.com">✉️ <b>Correo</b><span>mariscossanchez@gmail.com</span></a>
-      <a href="https://wa.me/524491960870" target="_blank" rel="noopener">📝 <b>Quejas y sugerencias</b><span>WhatsApp 449 196 08 70</span></a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="envoltura">
-    <div class="logo">Mariscos <span>Sánchez</span></div>
-    <div class="sello">Desde 1979</div>
-    <div class="redes">
-      <a href="https://www.google.com/maps/search/?api=1&query=Carretera+Salida+a+San+Luis+706+Bajio+de+las+Palmas+Aguascalientes" target="_blank" rel="noopener">Carr. Salida a San Luis #706, Bajío de las Palmas</a><br>
-      Sucursales: Salida a San Luis · Av. Independencia · Segundo Anillo<br>
-      <a href="tel:+524499747083">Tel. 449 974 70 83</a> ·<a href="https://wa.me/524492226265" target="_blank" rel="noopener">WhatsApp 449 222 62 65</a> · <a href="https://www.facebook.com/search/top?q=Mariscos%20S%C3%A1nchez" target="_blank" rel="noopener">Facebook</a>
-    </div>
-    <div class="copy">© <span id="anio"></span> Mariscos Sánchez · Todos los derechos reservados</div>
-  </div>
-</footer>
-
-<a class="flotante" href="https://wa.me/524492226265" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg>
-</a>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
 <script>
+/* =====================================================================
+   ✏️  DATOS EDITABLES DEL NEGOCIO
+   ===================================================================== */
+const NEGOCIO = {
+  telefono:  "449 974 70 83",
+  telLink:   "4499747083",
+  whatsappTxt: "449 222 62 65",
+  whatsapp:  "524492226265",
+  quejas:    "449 196 08 70",
+  correo:    "mariscossanchez@gmail.com",
+  horario:   "Todos los días · 10:00 a.m. a 7:00 p.m.",
+  direccion: "Carr. Salida a San Luis #706, Bajío de las Palmas, Aguascalientes, Ags.",
+  mapa:      "21.8664421,-102.2416573",
+};
+
+/* Platillos con foto (sección "Lo más pedido") */
+const DESTACADOS = [
+  { n:"Aguachile Sánchez", d:"El de la casa: fresco y con el picor justo",                  p:"$180", foto:"fotos/aguachile.jpg" },
+  { n:"Piña Hawai",        d:"Media piña rellena de camarón y pulpo en salsa y queso",      p:"$230", foto:"fotos/pina.jpg" },
+  { n:"Molcajete Sánchez", d:"Guacamole, totopos y camarones servidos en molcajete",        p:"$200", foto:"fotos/molcajete.jpg" },
+  { n:"Coctel Sánchez",    d:"Consomé de camarón, pepino, cebolla morada, aguacate y salsa", p:"desde $120", foto:"fotos/coctel.jpg" },
+  { n:"Tostadas",          d:"Ceviche, Cancún, Vallarta, Herrera mango y más",              p:"desde $38", foto:"fotos/tostadas.jpg" },
+  { n:"Camarones a la Diabla", d:"Con ensalada y arroz",                                    p:"$190", foto:"fotos/camarones.jpg" },
+];
+
+/* Menú completo — p: precio; d: descripción (opcional) */
 const MENU = [
  {cat:"Mariscos", grupos:[
   {t:"Camarones", n:"Incluye ensalada y arroz", p:[["Empanizado","$170"],["Diabla","$190"],["Mojo de ajo","$190"],["Ajillo","$190"],["Coco","$200"],["Chipotle","$190"],["Hawai","$200"],["Veracruzana","$200"],["Plancha","$160"],["Finas hierbas","$190"],["Momia","$225"]]},
@@ -319,33 +69,294 @@ const MENU = [
  ]}
 ];
 
-const pestanas = document.getElementById("pestanas"), carta = document.getElementById("carta");
-const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-function mostrar(i){
-  [...pestanas.children].forEach((b,j)=>b.classList.toggle("activa",j===i));
-  carta.innerHTML = MENU[i].grupos.map((g,k)=>`
-    <div class="grupo" style="animation-delay:${k*70}ms">
-      <h3>${esc(g.t)}</h3>${g.n?`<p class="nota">${esc(g.n)}</p>`:'<div style="height:14px"></div>'}
-      ${g.p.map(([n,p,d])=>`<div class="plato"><div><span class="nombre">${esc(n)}</span>${d?`<span class="desc">${esc(d)}</span>`:""}</div><span class="puntos"></span><span class="precio">${esc(p)}</span></div>`).join("")}
-    </div>`).join("");
-}
-MENU.forEach((m,i)=>{const b=document.createElement("button");b.className="pestana";b.textContent=m.cat;b.onclick=()=>mostrar(i);pestanas.appendChild(b)});
-mostrar(0);
+const SUCURSALES = [
+  { n:"Salida a San Luis", d:"#706, Bajío de las Palmas", q:"21.8664421,-102.2416573" },
+  { n:"Avenida Independencia", d:"Sucursal", q:"Mariscos Sanchez Avenida Independencia Aguascalientes" },
+  { n:"Segundo Anillo", d:"Sucursal", q:"Mariscos Sanchez Segundo Anillo Aguascalientes" },
+];
+/* ===================== FIN DE DATOS EDITABLES ===================== */
+</script>
 
-// Barra que cambia al bajar
-const barra=document.getElementById("barra");
-addEventListener("scroll",()=>barra.classList.toggle("solida",scrollY>60),{passive:true});
-// Menú de celular
-const nav=document.getElementById("nav"),ham=document.getElementById("hamburguesa");
-ham.onclick=()=>{nav.classList.toggle("abierto");ham.textContent=nav.classList.contains("abierto")?"✕":"☰"};
-nav.querySelectorAll("a").forEach(a=>a.onclick=()=>{nav.classList.remove("abierto");ham.textContent="☰"});
-// Aparecer al bajar
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll(".revelar").forEach(el=>obs.observe(el));
-// Años
-const y=new Date().getFullYear();
-document.getElementById("anio").textContent=y;
-document.getElementById("anios").textContent=(y-1979)+"+";
+<style>
+  :root{--arena:#F5F0E6;--blanco:#FFFDF8;--mar:#0A3550;--mar2:#072638;--coral:#F2552C;--limon:#C9E265;--tinta:#16202A;--gris:#5E6670;--linea:#DDD3C2}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font:16px/1.6 "Poppins",system-ui,sans-serif;color:var(--tinta);background:var(--arena);overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  [hidden]{display:none!important}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  .big{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+
+  .nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;transition:background .35s,color .35s,box-shadow .35s}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .nav.solid{background:var(--blanco);color:var(--mar);box-shadow:0 1px 0 var(--linea)}
+  .logo{font-family:"Anton";font-size:1.35rem;letter-spacing:.02em;text-transform:uppercase}
+  .logo small{font-family:"Poppins";font-size:.62rem;letter-spacing:.2em;margin-left:8px;opacity:.75;vertical-align:middle}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  .nav ul a{padding:6px 0;border-bottom:1px solid transparent}
+  .nav ul a:hover{border-color:currentColor}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;border:1.5px solid currentColor;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+  .pill:hover{background:var(--coral);border-color:var(--coral);color:#fff}
+  .pill.lleno{background:var(--coral);border-color:var(--coral);color:#fff}
+  .pill.lleno:hover{background:transparent;color:var(--coral)}
+
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0d2230}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:acerca 12s ease-out forwards}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.2) 55%,rgba(5,25,40,.85) 100%)}
+  .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:56px}
+  .hero .tag{display:inline-block;background:var(--coral);font-weight:600;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+  .hero h1{font-size:clamp(4rem,15vw,12.5rem)}
+  .hero h1 span{color:var(--limon)}
+  .hero .bajo{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:18px;border-top:1px solid rgba(255,255,255,.4);padding-top:18px}
+  .hero .bajo p{max-width:460px;font-size:1.05rem;opacity:.92}
+  .accesos{display:flex;gap:30px;flex-wrap:wrap}
+  .accesos a{font-family:"Anton";font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;border-bottom:2px solid #fff;line-height:1.1}
+  .accesos a:hover{color:var(--limon);border-color:var(--limon)}
+  @keyframes acerca{to{transform:scale(1)}}
+
+  .intro{padding:110px 0 90px;background:var(--blanco)}
+  .intro .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+  .intro h2{font-size:clamp(2.6rem,6.2vw,5.6rem);color:var(--mar)}
+  .intro h2 em{font-style:normal;color:var(--coral)}
+  .t1{grid-column:1/8}.f1{grid-column:8/13}.f2{grid-column:1/6}.t2{grid-column:6/13}
+  .f1 img,.f2 img{width:100%;border-radius:6px;object-fit:cover}
+  .f1 img{aspect-ratio:4/5}.f2 img{aspect-ratio:16/10}
+  .intro p.txt{grid-column:6/12;font-size:1.05rem;color:var(--gris);margin-top:8px}
+  .stats{grid-column:1/13;display:flex;gap:56px;flex-wrap:wrap;border-top:1px solid var(--linea);padding-top:28px;margin-top:34px}
+  .stats b{display:block;font-family:"Anton";font-weight:400;font-size:3rem;color:var(--mar);line-height:1}
+  .stats span{font-size:.9rem;color:var(--gris)}
+
+  .fav{padding:100px 0}
+  .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+  .cab h2{font-size:clamp(2.6rem,6vw,5rem);color:var(--mar)}
+  .cab p{max-width:380px;color:var(--gris)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .plato .ph{overflow:hidden;border-radius:6px;aspect-ratio:4/3;background:#ddd}
+  .plato img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .plato:hover img{transform:scale(1.05)}
+  .plato .info{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;border-top:1px solid var(--mar);padding-top:10px}
+  .plato h3{font-family:"Anton";font-weight:400;font-size:1.7rem;text-transform:uppercase;color:var(--mar);line-height:1.05}
+  .plato .pr{font-weight:600;color:var(--coral);white-space:nowrap}
+  .plato p{font-size:.9rem;color:var(--gris);margin-top:4px}
+
+  .banda{position:relative;color:#fff;min-height:clamp(380px,70vh,640px);display:flex;align-items:center;overflow:hidden}
+  .banda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .banda::after{content:"";position:absolute;inset:0;background:rgba(7,38,56,.55)}
+  .banda .wrap{position:relative;z-index:2;text-align:center}
+  .banda h2{font-size:clamp(2.8rem,8vw,7rem)}
+  .banda p{font-size:1.1rem;margin:14px 0 24px;opacity:.95}
+
+  .menu{padding:100px 0;background:var(--blanco)}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .tabs button{font:600 .82rem "Poppins";letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--mar);background:transparent;color:var(--mar);cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--mar);color:#fff}
+  .tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  .grupos{columns:2;column-gap:64px}
+  .grupo{break-inside:avoid;margin-bottom:38px}
+  .grupo h3{font-family:"Anton";font-weight:400;text-transform:uppercase;font-size:1.9rem;color:var(--mar);line-height:1}
+  .grupo .nota{font-size:.82rem;color:var(--coral);margin:6px 0 4px}
+  .it{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--linea)}
+  .it .n{font-weight:500}
+  .it small{display:block;font-size:.8rem;color:var(--gris);font-weight:400}
+  .it .dots{flex:1}
+  .it .p{font-weight:600;white-space:nowrap;text-align:right}
+  .leyenda{margin-top:8px;color:var(--gris);font-size:.82rem}
+
+  .visita{background:var(--mar);color:#fff;padding:100px 0}
+  .visita .g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .visita h2{font-size:clamp(3rem,8vw,6.5rem)}
+  .visita h2 span{color:var(--limon)}
+  .dato{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+  .dato b{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--limon);font-weight:600;margin-bottom:4px}
+  .dato span,.dato a{font-size:1.1rem}
+  .dato a:hover{color:var(--limon)}
+  .visita .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .suc h3{font-family:"Anton";font-weight:400;text-transform:uppercase;font-size:2rem;margin-bottom:10px}
+  #sucursales a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px solid rgba(255,255,255,.25);border-radius:6px;margin-bottom:12px;transition:background .2s,border-color .2s}
+  #sucursales a:hover{background:rgba(255,255,255,.06);border-color:var(--limon)}
+  #sucursales a b{display:block;font-size:1.1rem}
+  #sucursales a span{font-size:.88rem;opacity:.75}
+  #sucursales a em{font-style:normal;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--limon);white-space:nowrap}
+  .extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;font-size:.9rem;opacity:.9}
+  .extras div{border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+  .extras b{display:block;color:var(--limon);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+
+  footer{background:var(--mar2);color:#A9BBC8;padding:36px 0;font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer b{font-family:"Anton";font-weight:400;color:#fff;font-size:1.2rem;text-transform:uppercase}
+
+  .flot{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .flot svg{width:28px;height:28px;fill:#fff}
+
+  .rev{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .rev.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .nav ul{display:none}
+    .t1,.f1,.f2,.t2,.intro p.txt{grid-column:1/-1}
+    .f1 img{aspect-ratio:4/3}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .grupos{columns:1}
+    .visita .g{grid-template-columns:minmax(0,1fr)}
+    .intro,.fav,.menu,.visita{padding:70px 0}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:minmax(0,1fr)}
+    .stats{gap:30px}
+    .wrap{padding:0 18px}
+    .extras{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}.hero img{animation:none;transform:none}.rev{opacity:1;transform:none;transition:none}.plato img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a href="#" class="logo">Mariscos Sánchez<small>1979</small></a>
+  <ul>
+    <li><a href="#favoritos">Favoritos</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#visitanos">Sucursales</a></li>
+  </ul>
+  <a href="#" class="pill js-wa">Pedir</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <img src="fotos/aguachile.jpg" alt="Aguachile verde de camarón en molcajete con pepino, cebolla morada y limón">
+  <div class="wrap">
+    <span class="tag">Desde 1979</span>
+    <h1 class="big">Mariscos<br><span>Sánchez</span></h1>
+    <div class="bajo">
+      <p>Sabor del mar, receta de familia. Aguachiles, cocteles y camarones preparados como siempre, aquí en Aguascalientes.</p>
+      <nav class="accesos" aria-label="Accesos rápidos">
+        <a href="#menu">Menú</a><a href="#" class="js-wa">Pedir</a><a href="#visitanos">Visitar</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap g">
+    <h2 class="big t1 rev">Aguachile, coctel<br>y una bien fría.<br><em>El mar en Aguascalientes.</em></h2>
+    <div class="f1 rev"><img src="fotos/coctel.jpg" alt="Coctel de camarón en copa con aguacate y galletas saladas" loading="lazy"></div>
+    <div class="f2 rev"><img src="fotos/mesa.jpg" alt="Mesa con aguachile, tostadas, molcajete y cervezas" loading="lazy"></div>
+    <h2 class="big t2 rev" style="font-size:clamp(2.2rem,5vw,4.4rem)">Receta de familia,<br>para compartir.</h2>
+    <p class="txt rev">Desde 1979 cocinamos con la misma idea: mariscos frescos, recetas de la casa y porciones para compartir en familia. Del clásico coctel al aguachile Sánchez, cada platillo se prepara al momento.</p>
+    <div class="stats rev">
+      <div><b>1979</b><span>Tradición familiar</span></div>
+      <div><b>100+</b><span>Platillos en la carta</span></div>
+      <div><b>3</b><span>Sucursales en Aguascalientes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fav" id="favoritos">
+  <div class="wrap">
+    <div class="cab rev"><h2 class="big">Lo más pedido</h2><p>Las especialidades que nuestros clientes piden una y otra vez.</p></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="banda">
+  <img src="fotos/caldo.jpg" alt="" loading="lazy">
+  <div class="wrap rev">
+    <h2 class="big">¿Antojo de mariscos?</h2>
+    <p>Haz tu pedido por WhatsApp · Servicio a domicilio</p>
+    <a href="#" class="pill lleno js-wa">Pedir por WhatsApp</a>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="cab rev"><h2 class="big">Menú</h2><p>Camarones, filetes y pulpos incluyen ensalada y arroz. Ingrediente extra $20.</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+    <p class="leyenda">Precios en pesos mexicanos; pueden cambiar sin previo aviso. Bebidas con alcohol solo para mayores de edad.</p>
+  </div>
+</section>
+
+<section class="visita" id="visitanos">
+  <div class="wrap g">
+    <div class="rev">
+      <h2 class="big">Te esperamos<br><span>en la mesa</span></h2>
+      <div class="dato"><b>Matriz</b><span data-cfg="direccion"></span></div>
+      <div class="dato"><b>Horario</b><span data-cfg="horario"></span></div>
+      <div class="dato"><b>Teléfono</b><a class="js-tel" href="#" data-cfg="telefono"></a></div>
+      <div class="dato"><b>WhatsApp · pedidos</b><a class="js-wa" href="#" data-cfg="whatsappTxt"></a></div>
+      <div class="ctas">
+        <a class="pill lleno js-wa" href="#">Pedir por WhatsApp</a>
+        <a class="pill js-tel" href="#">Llamar</a>
+        <a class="pill" id="ir" target="_blank" rel="noopener" href="#">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="suc rev">
+      <h3>Nuestras sucursales</h3>
+      <div id="sucursales"></div>
+      <div class="extras">
+        <div><b>A domicilio</b>Costo por kilómetro</div>
+        <div><b>Pagos</b>Aceptamos Visa y MasterCard</div>
+        <div><b>Correo</b><a class="js-mail" href="#" data-cfg="correo"></a></div>
+        <div><b>Quejas y sugerencias</b>WhatsApp <span data-cfg="quejas"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Mariscos Sánchez</b><br>Desde 1979 · <span data-cfg="direccion"></span></span>
+  <span>© <span id="y"></span> Mariscos Sánchez · Fotografías ilustrativas</span>
+</div></footer>
+
+<a class="flot js-wa" href="#" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.querySelectorAll("[data-cfg]").forEach(el => el.textContent = NEGOCIO[el.dataset.cfg] || "");
+
+  document.getElementById("grid").innerHTML = DESTACADOS.map(x => `
+    <article class="plato rev">
+      <div class="ph"><img src="${esc(x.foto)}" alt="${esc(x.n)}" loading="lazy"></div>
+      <div class="info"><h3>${esc(x.n)}</h3><span class="pr">${esc(x.p)}</span></div>
+      <p>${esc(x.d)}</p>
+    </article>`).join('');
+
+  const tabs = document.getElementById("tabs"), panel = document.getElementById("panel");
+  const pinta = i => {
+    const s = MENU[i];
+    [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
+    panel.innerHTML = `<div class="grupos">${s.grupos.map(g => `
+      <div class="grupo"><h3>${esc(g.t)}</h3>${g.n ? `<p class="nota">${esc(g.n)}</p>` : ''}
+      ${g.p.map(([n, p, d]) => `<div class="it"><span class="n">${esc(n)}${d ? `<small>${esc(d)}</small>` : ''}</span><span class="dots"></span><span class="p">${esc(p)}</span></div>`).join('')}
+      </div>`).join('')}</div>`;
+  };
+  tabs.innerHTML = MENU.map(s => `<button role="tab" aria-selected="false">${esc(s.cat)}</button>`).join('');
+  [...tabs.children].forEach((b, i) => b.addEventListener("click", () => pinta(i)));
+  pinta(0);
+
+  const mapa = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  document.getElementById("sucursales").innerHTML = SUCURSALES.map(s =>
+    `<a href="${mapa(s.q)}" target="_blank" rel="noopener"><span><b>${esc(s.n)}</b><span>${esc(s.d)}</span></span><em>Ver mapa →</em></a>`).join('');
+
+  const waMsg = encodeURIComponent("¡Hola! Quiero hacer un pedido 🦐");
+  document.querySelectorAll(".js-wa").forEach(a => { a.href = "https://wa.me/" + NEGOCIO.whatsapp + "?text=" + waMsg; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll(".js-tel").forEach(a => a.href = "tel:" + NEGOCIO.telLink);
+  document.querySelectorAll(".js-mail").forEach(a => a.href = "mailto:" + NEGOCIO.correo);
+  document.getElementById("ir").href = "https://www.google.com/maps/dir/?api=1&destination=" + NEGOCIO.mapa;
+  document.getElementById("y").textContent = new Date().getFullYear();
+
+  const nav = document.getElementById("nav");
+  const navOn = () => nav.classList.toggle("solid", scrollY > innerHeight * .6);
+  addEventListener("scroll", navOn, { passive:true }); navOn();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold:.12 });
+  document.querySelectorAll(".rev").forEach(el => io.observe(el));
+}
 </script>
 </body>
 </html>
